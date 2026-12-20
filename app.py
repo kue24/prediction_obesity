@@ -5,7 +5,15 @@ import joblib
 import sys
 import streamlit as st
 import pandas as pd
+import os
 
+DOSSIER = "model_artifacts"
+
+modele = joblib.load(os.path.join(DOSSIER, "modele_final.joblib"))
+scaler = joblib.load(os.path.join(DOSSIER, "scaler.joblib"))
+encodeur_ordinal = joblib.load(os.path.join(DOSSIER, "encodeur_ordinal.joblib"))
+encodeur_cible = joblib.load(os.path.join(DOSSIER, "encodeur_cible.joblib"))
+noms_features = joblib.load(os.path.join(DOSSIER, "noms_features.joblib"))
 st.write("Python :", sys.version)
 st.write("Scikit-learn :", sklearn.__version__)
 st.write("NumPy :", numpy.__version__)
