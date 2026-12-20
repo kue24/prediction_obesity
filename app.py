@@ -7,7 +7,7 @@ import streamlit as st
 import pandas as pd
 import os
 
-DOSSIER = "model_artifacts"
+DOSSIER = "."
 
 modele = joblib.load(os.path.join(DOSSIER, "modele_final.joblib"))
 scaler = joblib.load(os.path.join(DOSSIER, "scaler.joblib"))
