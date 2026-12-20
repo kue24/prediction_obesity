@@ -1,19 +1,15 @@
-import streamlit as st
-import pandas as pd
+import sklearn
+import numpy
+import scipy
 import joblib
-import os
+import sys
+import streamlit as st
 
-st.set_page_config(page_title="Prédiction de l'obésité", page_icon="🏥", layout="wide")
-
-# Chargement des modèles
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_DIR =BASE_DIR
-
-modele = joblib.load(os.path.join(MODEL_DIR, "modele_final.joblib"))
-scaler = joblib.load(os.path.join(MODEL_DIR, "scaler.joblib"))
-encodeur_ordinal = joblib.load(os.path.join(MODEL_DIR, "encodeur_ordinal.joblib"))
-encodeur_cible = joblib.load(os.path.join(MODEL_DIR, "encodeur_cible.joblib"))
-noms_features = joblib.load(os.path.join(MODEL_DIR, "noms_features.joblib"))
+st.write("Python :", sys.version)
+st.write("Scikit-learn :", sklearn.__version__)
+st.write("NumPy :", numpy.__version__)
+st.write("SciPy :", scipy.__version__)
+st.write("Joblib :", joblib.__version__)
 
 # Présentation
 st.title("🏥 Prédiction du niveau d'obésité")
