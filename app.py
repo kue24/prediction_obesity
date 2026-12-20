@@ -7,7 +7,7 @@ st.set_page_config(page_title="Prédiction de l'obésité", page_icon="🏥", la
 
 # Chargement des modèles
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_DIR = os.path.join(BASE_DIR, "model_artifacts")
+MODEL_DIR =BASE_DIR
 
 modele = joblib.load(os.path.join(MODEL_DIR, "modele_final.joblib"))
 scaler = joblib.load(os.path.join(MODEL_DIR, "scaler.joblib"))
